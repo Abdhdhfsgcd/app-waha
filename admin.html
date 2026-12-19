@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة إدارة App Waha</title>
+<style>
+:root{--bg:#0a0a0d;--card:#15151b;--line:#26262f;--text:#f2f2f5;--mute:#9a9aa8;--accent:#3b7bf0;--danger:#e5484d;--ok:#1f9d62;color-scheme:dark}
+:root[data-theme=light]{--bg:#f5f6f9;--card:#fff;--line:#dfe1e8;--text:#15151b;--mute:#5d5f6b;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+.wrap{max-width:1000px;margin:auto;padding:20px 16px 60px}
+h1{font-size:22px}h2{font-size:18px;margin-bottom:10px}
+.mute{color:var(--mute);font-size:14px}
+header,.bar,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{margin-bottom:18px}.grow{flex:1}
+button,.btn,input,select,textarea{font:inherit;color:var(--text)}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:7px 16px;border-radius:99px;text-decoration:none}
+button:hover{border-color:var(--accent)}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.danger{color:var(--danger)}
+input,select,textarea{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+input[type=checkbox]{width:auto}
+textarea{min-height:70px;resize:vertical}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-size:24px}
+.list .item{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.list .item:first-child{border-top:0}
+.icon{width:46px;height:46px;flex:none;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;overflow:hidden}
+.icon img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}.info b,.info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 8px;margin-inline-end:4px;color:var(--mute)}
+dialog{margin:auto;width:min(640px,96vw);max-height:94vh;overflow:auto;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:20px}
+dialog::backdrop{background:#000b}
+.fields{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.fields .full{grid-column:1/-1}
+label{display:grid;gap:4px;font-size:14px}
+.checks{display:flex;gap:14px;flex-wrap:wrap}.checks label{display:flex;align-items:center;gap:6px}
+.err{color:var(--danger);font-size:14px;min-height:20px}
+#toast{position:fixed;inset-inline:16px;bottom:16px;max-width:420px;margin:auto;background:var(--ok);color:#fff;padding:10px 16px;border-radius:14px;text-align:center}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:30px;text-align:center}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="grow">لوحة إدارة App Waha</h1>
+    <button id="theme">فاتح / داكن</button>
+  </header>
+
+  <section id="start" class="panel">
+    <h2>ابدأ</h2>
+    <p class="mute" style="margin-bottom:12px">اختر ملف <b>index.html</b> الخاص بموقعك لتعديل تطبيقاته. تتم المعالجة كلها داخل متصفحك ولا يُرفع شيء إلى أي مكان.</p>
+    <div class="row">
+      <label class="btn primary">فتح index.html<input id="openFile" type="file" accept=".html,text/html" hidden></label>
+      <button id="fresh">قائمة فارغة</button>
+      <button id="resume" hidden>متابعة المسودة المحفوظة</button>
+    </div>
+  </section>
+
+  <div id="main" hidden>
+    <div class="stats" id="stats"></div>
+
+    <div class="panel">
+      <div class="bar">
+        <input id="q" type="search" placeholder="ابحث بالاسم أو الوصف…" style="flex:2;min-width:160px">
+        <select id="ftype" style="flex:1;min-width:110px"><option value="">كل الأنواع</option><option value="apps">تطبيقات</option><option value="games">ألعاب</option></select>
+        <select id="fos" style="flex:1;min-width:110px"><option value="">كل الأنظمة</option></select>
+        <button id="add" class="primary">+ تطبيق جديد</button>
+      </div>
+    </div>
+
+    <div class="panel list" id="list"></div>
+
+    <div class="panel">
+      <h2>حفظ التعديلات</h2>
+      <p class="mute" style="margin-bottom:12px">حمّل الملف المحدّث ثم ارفعه إلى GitHub مكان القديم. المسودة تُحفظ تلقائياً في هذا المتصفح.</p>
+      <div class="row">
+        <button id="download" class="primary">تحميل index.html المحدّث</button>
+        <button id="dlJson">تحميل apps.json</button>
+        <button id="copyJson">نسخ JSON</button>
+        <button id="discard" class="danger">تجاهل المسودة</button>
+      </div>
+      <p id="dirty" class="mute" style="margin-top:10px"></p>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dtitle"></h2>
+    <div class="fields">
+      <label>الاسم<input name="name" required maxlength="60"></label>
+      <label>المعرّف (id)<input name="id" required pattern="[a-z0-9_\-]{3,64}" dir="ltr" placeholder="my-app"></label>
+      <label>النوع<select name="type"><option value="apps">تطبيقات</option><option value="games">ألعاب</option></select></label>
+      <label>تاريخ الإضافة<input name="added" type="date" required></label>
+      <div class="full"><span class="mute">الأنظمة</span><div class="checks" id="oschecks"></div></div>
+      <label class="full">الوصف بالعربية<textarea name="desc" required maxlength="300"></textarea></label>
+      <label class="full">الوصف بالإنجليزية<textarea name="descEn" maxlength="300" dir="ltr"></textarea></label>
+      <label class="full">رابط التحميل<input name="link" required dir="ltr" placeholder="https://… أو carfinder.apk"></label>
+      <div class="full row">
+        <label class="btn">اختيار ملف التطبيق لحساب البصمة والحجم<input id="pickApk" type="file" hidden></label>
+        <span class="mute" id="apkStatus"></span>
+      </div>
+      <label>الإصدار<input name="version" dir="ltr"></label>
+      <label>الحجم<input name="size" dir="ltr" placeholder="10 MB"></label>
+      <label class="full">بصمة SHA-256<input name="sha256" dir="ltr" pattern="[a-fA-F0-9]{64}|" placeholder="تُحسب تلقائياً من ملف التطبيق"></label>
+      <div class="full row">
+        <div class="icon" id="iconPrev"></div>
+        <label class="grow">الأيقونة (رابط أو ارفع صورة)<input name="icon" dir="ltr"></label>
+        <label class="btn">رفع صورة<input id="pickIcon" type="file" accept="image/*" hidden></label>
+      </div>
+      <label class="full">لقطات الشاشة (رابط أو اسم ملف في كل سطر)<textarea name="shots" dir="ltr"></textarea></label>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row">
+      <button class="primary" value="save">حفظ</button>
+      <button type="button" id="cancel">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+const OS = ["Android", "Windows", "iOS", "Linux", "macOS"];
+const DRAFT = "appwaha-admin-draft";
+const BLOCK = /(<script type="application\/json" id="data">\n?)([\s\S]*?)(\n?<\/script>)/;
+let apps = [], source = "", dirty = false, editing = null;
+
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.id); toast.id = setTimeout(() => t.hidden = true, 2500);
+}
+function setDirty(v) {
+  dirty = v;
+  $("dirty").textContent = v ? "● توجد تعديلات لم تُحمَّل بعد" : "";
+  if (v) ls.set(DRAFT, JSON.stringify({ apps, source }));
+}
+addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+
+/* ---------- الثيم ---------- */
+const root = document.documentElement;
+root.dataset.theme = ls.get("admin-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+$("theme").onclick = () => { root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light"; ls.set("admin-theme", root.dataset.theme); };
+
+/* ---------- بدء ---------- */
+function begin(list, html) {
+  apps = list; source = html; $("start").hidden = true; $("main").hidden = false; render();
+}
+$("openFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const html = await f.text();
+  const m = html.match(BLOCK);
+  if (!m) return alert("لم أجد قائمة التطبيقات في هذا الملف. تأكد أنه index.html الخاص بالمتجر.");
+  try { const list = JSON.parse(m[2]); if (!Array.isArray(list)) throw 0; begin(list, html); setDirty(false); }
+  catch { alert("قائمة التطبيقات في الملف فيها خطأ كتابي (فاصلة أو علامة تنصيص)."); }
+};
+$("fresh").onclick = () => begin([], "");
+const saved = ls.get(DRAFT);
+if (saved) $("resume").hidden = false;
+$("resume").onclick = () => { try { const d = JSON.parse(saved); begin(d.apps, d.source); setDirty(true); } catch { alert("المسودة تالفة."); } };
+$("discard").onclick = () => { if (confirm("تجاهل المسودة والعودة للبداية؟")) { ls.del(DRAFT); dirty = false; location.reload(); } };
+
+/* ---------- العرض ---------- */
+const hue = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0) * 7 % 360;
+function iconBox(a, size) {
+  const d = el("div", { className: "icon", textContent: (a.name || "?")[0] });
+  d.style.background = `hsl(${hue(a.name || "?")} 55% 45%)`;
+  if (size) d.style.cssText += `;width:${size}px;height:${size}px`;
+  if (a.icon && /^(data:image\/|https?:)/i.test(a.icon)) {
+    const img = el("img", { alt: "", src: a.icon });
+    img.onload = () => d.replaceChildren(img); img.onerror = () => {};
+  }
+  return d;
+}
+function render() {
+  const n = (f) => apps.filter(f).length;
+  $("stats").replaceChildren(...[["كل التطبيقات", apps.length], ["تطبيقات", n(a => a.type === "apps")], ["ألعاب", n(a => a.type === "games")],
+    ["أندرويد", n(a => (a.os || []).includes("Android"))], ["ويندوز", n(a => (a.os || []).includes("Windows"))]]
+    .map(([l, v]) => el("div", { className: "stat" }, el("b", { textContent: v }), el("span", { className: "mute", textContent: l }))));
+  const all = [...new Set(apps.flatMap(a => a.os || []))];
+  const cur = $("fos").value;
+  $("fos").replaceChildren(el("option", { value: "", textContent: "كل الأنظمة" }), ...all.map(o => el("option", { value: o, textContent: o })));
+  $("fos").value = all.includes(cur) ? cur : "";
+
+  const q = $("q").value.trim().toLowerCase(), ft = $("ftype").value, fo = $("fos").value;
+  const rows = apps.map((a, i) => [a, i]).filter(([a]) => (!ft || a.type === ft) && (!fo || (a.os || []).includes(fo))
+    && `${a.name} ${a.desc} ${a.descEn} ${a.id}`.toLowerCase().includes(q));
+  $("list").replaceChildren(...(rows.length ? rows.map(([a, i]) => el("div", { className: "item" },
+    iconBox(a),
+    el("div", { className: "info" }, el("b", { textContent: a.name }),
+      el("span", { className: "mute", textContent: a.desc || "" }),
+      el("span", {}, el("span", { className: "tag", textContent: a.type === "games" ? "لعبة" : "تطبيق" }), ...(a.os || []).map(o => el("span", { className: "tag", textContent: o })))),
+    el("button", { textContent: "تعديل", onclick: () => openForm(i) }),
+    el("button", { textContent: "نسخ", title: "نسخ كنموذج لتطبيق جديد", onclick: () => openForm(-1, { ...a, id: "", name: a.name + " (نسخة)" }) }),
+    el("button", { className: "danger", textContent: "حذف", onclick: () => { if (confirm(`حذف «${a.name}»؟`)) { apps.splice(i, 1); setDirty(true); render(); } } })))
+    : [el("p", { className: "mute", textContent: apps.length ? "لا توجد نتائج" : "لا توجد تطبيقات بعد. اضغط «تطبيق جديد»." })]));
+}
+["q", "ftype", "fos"].forEach(id => $(id).oninput = render);
+
+/* ---------- النموذج ---------- */
+const form = $("form"), f = n => form.elements[n];
+$("oschecks").replaceChildren(...OS.map(o => el("label", {}, el("input", { type: "checkbox", value: o }), o)));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function openForm(i, preset) {
+  editing = i;
+  const a = preset || apps[i] || { type: "apps", os: ["Android"], added: new Date().toISOString().slice(0, 10) };
+  $("dtitle").textContent = i >= 0 ? "تعديل: " + a.name : "تطبيق جديد";
+  form.reset();
+  for (const k of ["name", "id", "type", "added", "desc", "descEn", "link", "version", "size", "sha256", "icon"]) f(k).value = a[k] || "";
+  f("shots").value = (a.shots || []).join("\n");
+  document.querySelectorAll("#oschecks input").forEach(c => c.checked = (a.os || []).includes(c.value));
+  f("id").dataset.touched = i >= 0 ? "1" : "";
+  $("err").textContent = ""; $("apkStatus").textContent = ""; previewIcon();
+  $("dlg").showModal();
+}
+$("add").onclick = () => openForm(-1);
+$("cancel").onclick = () => $("dlg").close();
+f("name").oninput = () => { if (!f("id").dataset.touched) f("id").value = slug(f("name").value); };
+f("id").oninput = () => f("id").dataset.touched = "1";
+function previewIcon() { $("iconPrev").replaceWith(Object.assign(iconBox({ name: f("name").value || "?", icon: f("icon").value }), { id: "iconPrev" })); }
+f("icon").oninput = previewIcon;
+
+$("pickIcon").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const bmp = await createImageBitmap(file), S = 192, c = el("canvas", { width: S, height: S }), x = c.getContext("2d");
+    const k = Math.max(S / bmp.width, S / bmp.height);
+    x.drawImage(bmp, (S - bmp.width * k) / 2, (S - bmp.height * k) / 2, bmp.width * k, bmp.height * k);
+    f("icon").value = c.toDataURL("image/webp", 0.88); previewIcon();
+  } catch { $("err").textContent = "تعذّرت قراءة الصورة."; }
+  e.target.value = "";
+};
+const fmtSize = b => b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : b >= 1e6 ? Math.round(b / 1e6) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB";
+$("pickApk").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  $("apkStatus").textContent = "جارٍ الحساب…";
+  try {
+    const hash = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+    f("sha256").value = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
+    f("size").value = fmtSize(file.size);
+    if (!f("link").value) f("link").value = file.name.replace(/[^\w.\-]+/g, "_");
+    $("apkStatus").textContent = "تم حساب البصمة والحجم. ارفع الملف إلى الموقع باسم: " + f("link").value;
+  } catch { $("apkStatus").textContent = "تعذّر قراءة الملف (قد يكون كبيراً جداً)."; }
+  e.target.value = "";
+};
+
+form.onsubmit = ev => {
+  if (ev.submitter && ev.submitter.value !== "save") return;
+  ev.preventDefault();
+  const v = n => f(n).value.trim();
+  const id = v("id");
+  const clash = apps.findIndex((a, i) => a.id === id && i !== editing);
+  if (clash >= 0) return $("err").textContent = "هذا المعرّف مستخدم لتطبيق آخر.";
+  if (/^(javascript|vbscript):/i.test(v("link").replace(/[\u0000-\u0020]/g, ""))) return $("err").textContent = "رابط غير مسموح.";
+  const old = editing >= 0 ? apps[editing] : {};
+  const a = { ...old, id, name: v("name"), type: v("type"), os: [...document.querySelectorAll("#oschecks input:checked")].map(c => c.value),
+    desc: v("desc"), descEn: v("descEn"), link: v("link"), icon: v("icon"), version: v("version"), size: v("size"),
+    sha256: v("sha256").toLowerCase(), shots: v("shots").split("\n").map(s => s.trim()).filter(Boolean), added: v("added") };
+  if (!a.sha256) delete a.sha256;
+  if (editing >= 0) apps[editing] = a; else apps.push(a);
+  $("dlg").close(); setDirty(true); render(); toast("تم الحفظ في المسودة، لا تنسَ تحميل الملف");
+};
+
+/* ---------- التصدير ---------- */
+const jsonText = () => "[\n" + apps.map(a => JSON.stringify(a)).join(",\n").replace(/</g, "\\u003c") + "\n]";
+function save(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  el("a", { href: url, download: name }).click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+$("download").onclick = () => {
+  if (!source) return alert("لم تفتح ملف index.html، فلا يوجد ملف لأحدّثه. استعمل «تحميل apps.json» أو افتح index.html من البداية.");
+  save("index.html", source.replace(BLOCK, (_, a, _b, c) => a + jsonText() + c), "text/html");
+  dirty = false; $("dirty").textContent = ""; toast("تم تحميل index.html المحدّث");
+};
+$("dlJson").onclick = () => save("apps.json", jsonText(), "application/json");
+$("copyJson").onclick = async () => {
+  try { await navigator.clipboard.writeText(jsonText()); toast("تم النسخ"); } catch { prompt("انسخ النص:", jsonText()); }
+};
+</script>
+</body>
+</html>
