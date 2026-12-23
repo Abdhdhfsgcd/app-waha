@@ -1,0 +1,664 @@
+[
+ {
+  "id": "carfinder",
+  "name": "أين ركنت سيارتي",
+  "type": "apps",
+  "os": [
+   "Android"
+  ],
+  "desc": "تطبيق يساعدك على تذكّر مكان ركن سيارتك. يتطلب Android 7.0 أو أحدث.",
+  "descEn": "Helps you remember where you parked your car. Requires Android 7.0 or later.",
+  "link": "carfinder.apk",
+  "icon": "data:image/webp;base64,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",
+  "version": "1.0",
+  "size": "10 MB",
+  "sha256": "1ade7b4645f29d491c7f0a7e4b3a67757b48e882ce6c5a642cd8cd5c90ef550a",
+  "shots": [
+   "shot1.jpg",
+   "shot2.jpg",
+   "shot3.jpg"
+  ],
+  "added": "2026-12-17"
+ },
+ {
+  "id": "vlc",
+  "name": "VLC",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "مشغل فيديو وصوت يشغّل معظم الصيغ دون إضافات.",
+  "descEn": "Plays almost any video or audio format.",
+  "link": "https://www.videolan.org/vlc/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "firefox",
+  "name": "Firefox",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "متصفح سريع يحترم خصوصيتك من Mozilla.",
+  "descEn": "A fast, privacy-respecting browser from Mozilla.",
+  "link": "https://www.mozilla.org/firefox/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "brave",
+  "name": "Brave",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "متصفح يحجب الإعلانات والمتتبعات افتراضياً.",
+  "descEn": "A browser that blocks ads and trackers by default.",
+  "link": "https://brave.com/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "tor-browser",
+  "name": "Tor Browser",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "تصفح بهوية مجهولة وحماية أعلى للخصوصية.",
+  "descEn": "Browse anonymously with stronger privacy.",
+  "link": "https://www.torproject.org/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "thunderbird",
+  "name": "Thunderbird",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "برنامج بريد إلكتروني حر من Mozilla.",
+  "descEn": "A free email client from Mozilla.",
+  "link": "https://www.thunderbird.net/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "signal",
+  "name": "Signal",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "مراسلة مشفرة من الطرف إلى الطرف.",
+  "descEn": "End-to-end encrypted messaging.",
+  "link": "https://signal.org/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "telegram",
+  "name": "Telegram",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "تطبيق مراسلة سريع، وتطبيقاته مفتوحة المصدر.",
+  "descEn": "A fast messenger with open-source apps.",
+  "link": "https://telegram.org/apps",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "element",
+  "name": "Element",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "مراسلة لامركزية مشفرة عبر شبكة Matrix.",
+  "descEn": "Encrypted, decentralised chat on Matrix.",
+  "link": "https://element.io/download",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "bitwarden",
+  "name": "Bitwarden",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "مدير كلمات مرور آمن ومزامنة بين أجهزتك.",
+  "descEn": "A secure password manager that syncs across devices.",
+  "link": "https://bitwarden.com/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "keepassxc",
+  "name": "KeePassXC",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "مدير كلمات مرور يحفظ بياناتك محلياً مشفرة.",
+  "descEn": "A password manager that keeps your data encrypted locally.",
+  "link": "https://keepassxc.org/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "aegis",
+  "name": "Aegis Authenticator",
+  "type": "apps",
+  "os": [
+   "Android"
+  ],
+  "desc": "تطبيق رموز التحقق بخطوتين مع نسخ احتياطي مشفر.",
+  "descEn": "Two-factor authenticator with encrypted backups.",
+  "link": "https://getaegis.app/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "libreoffice",
+  "name": "LibreOffice",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "حزمة مكتبية كاملة: نصوص وجداول وعروض.",
+  "descEn": "A full office suite: documents, sheets and slides.",
+  "link": "https://www.libreoffice.org/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "joplin",
+  "name": "Joplin",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "تطبيق ملاحظات مع مزامنة وتشفير.",
+  "descEn": "Note-taking with sync and encryption.",
+  "link": "https://joplinapp.org/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "nextcloud",
+  "name": "Nextcloud",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "سحابتك الخاصة لملفاتك وصورك وجهات اتصالك.",
+  "descEn": "Your own cloud for files, photos and contacts.",
+  "link": "https://nextcloud.com/install/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "syncthing",
+  "name": "Syncthing",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "مزامنة الملفات بين أجهزتك مباشرة دون سحابة.",
+  "descEn": "Sync files directly between your devices, no cloud.",
+  "link": "https://syncthing.net/downloads/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "localsend",
+  "name": "LocalSend",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "إرسال الملفات بين الأجهزة القريبة دون إنترنت.",
+  "descEn": "Share files with nearby devices without internet.",
+  "link": "https://localsend.org/download",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "qbittorrent",
+  "name": "qBittorrent",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "عميل تورنت خفيف وخالٍ من الإعلانات.",
+  "descEn": "A lightweight, ad-free torrent client.",
+  "link": "https://www.qbittorrent.org/download",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "7zip",
+  "name": "7-Zip",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "ضغط وفك ضغط الملفات بصيغ كثيرة.",
+  "descEn": "Compress and extract many archive formats.",
+  "link": "https://www.7-zip.org/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "notepadpp",
+  "name": "Notepad++",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "محرر نصوص وأكواد خفيف وسريع.",
+  "descEn": "A fast, light text and code editor.",
+  "link": "https://notepad-plus-plus.org/downloads/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "vscodium",
+  "name": "VSCodium",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "محرر الأكواد VS Code دون برامج التتبع.",
+  "descEn": "The VS Code editor without telemetry.",
+  "link": "https://vscodium.com/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "wireshark",
+  "name": "Wireshark",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "تحليل حركة الشبكة لتعلّم الشبكات واكتشاف المشاكل.",
+  "descEn": "Analyse network traffic to learn and troubleshoot.",
+  "link": "https://www.wireshark.org/download.html",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "obs",
+  "name": "OBS Studio",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "تسجيل الشاشة والبث المباشر باحترافية.",
+  "descEn": "Screen recording and live streaming.",
+  "link": "https://obsproject.com/download",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "sharex",
+  "name": "ShareX",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "لقطات الشاشة وتسجيلها مع أدوات مشاركة.",
+  "descEn": "Screenshots and screen capture with sharing tools.",
+  "link": "https://getsharex.com/downloads",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "audacity",
+  "name": "Audacity",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "تسجيل وتحرير الصوت.",
+  "descEn": "Record and edit audio.",
+  "link": "https://www.audacityteam.org/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "handbrake",
+  "name": "HandBrake",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "تحويل الفيديو بين الصيغ وتقليل حجمه.",
+  "descEn": "Convert videos between formats and shrink them.",
+  "link": "https://handbrake.fr/downloads.php",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "kdenlive",
+  "name": "Kdenlive",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "مونتاج فيديو متكامل.",
+  "descEn": "A full-featured video editor.",
+  "link": "https://kdenlive.org/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "gimp",
+  "name": "GIMP",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "تحرير الصور والتصميم، بديل مجاني لفوتوشوب.",
+  "descEn": "Photo editing, a free Photoshop alternative.",
+  "link": "https://www.gimp.org/downloads/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "krita",
+  "name": "Krita",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "برنامج رسم رقمي للفنانين.",
+  "descEn": "Digital painting for artists.",
+  "link": "https://krita.org/en/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "inkscape",
+  "name": "Inkscape",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "تصميم الرسومات المتجهة والشعارات.",
+  "descEn": "Vector graphics and logo design.",
+  "link": "https://inkscape.org/release/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "blender",
+  "name": "Blender",
+  "type": "apps",
+  "os": [
+   "Windows"
+  ],
+  "desc": "نمذجة ثلاثية الأبعاد وأفلام الرسوم والمؤثرات.",
+  "descEn": "3D modelling, animation and effects.",
+  "link": "https://www.blender.org/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "jellyfin",
+  "name": "Jellyfin",
+  "type": "apps",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "خادم وسائط شخصي لأفلامك وموسيقاك.",
+  "descEn": "A personal media server for your movies and music.",
+  "link": "https://jellyfin.org/downloads/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "fdroid",
+  "name": "F-Droid",
+  "type": "apps",
+  "os": [
+   "Android"
+  ],
+  "desc": "متجر تطبيقات أندرويد مفتوحة المصدر فقط.",
+  "descEn": "An app store for open-source Android apps.",
+  "link": "https://f-droid.org/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "newpipe",
+  "name": "NewPipe",
+  "type": "apps",
+  "os": [
+   "Android"
+  ],
+  "desc": "مشاهدة يوتيوب بخفة وبلا حساب.",
+  "descEn": "A lightweight YouTube client, no account needed.",
+  "link": "https://newpipe.net/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "organicmaps",
+  "name": "Organic Maps",
+  "type": "apps",
+  "os": [
+   "Android"
+  ],
+  "desc": "خرائط تعمل دون إنترنت وتحترم خصوصيتك.",
+  "descEn": "Offline maps that respect your privacy.",
+  "link": "https://organicmaps.app/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "antennapod",
+  "name": "AntennaPod",
+  "type": "apps",
+  "os": [
+   "Android"
+  ],
+  "desc": "تطبيق بودكاست حر وسهل.",
+  "descEn": "A free and easy podcast manager.",
+  "link": "https://antennapod.org/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "termux",
+  "name": "Termux",
+  "type": "apps",
+  "os": [
+   "Android"
+  ],
+  "desc": "سطر أوامر لينكس على هاتفك.",
+  "descEn": "A Linux terminal on your phone.",
+  "link": "https://termux.dev/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "supertuxkart",
+  "name": "SuperTuxKart",
+  "type": "games",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "لعبة سباق سيارات ممتعة ومجانية.",
+  "descEn": "A fun, free kart racing game.",
+  "link": "https://supertuxkart.net/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "luanti",
+  "name": "Luanti",
+  "type": "games",
+  "os": [
+   "Android",
+   "Windows"
+  ],
+  "desc": "لعبة بناء واستكشاف مفتوحة (Minetest سابقاً).",
+  "descEn": "An open building and exploring game, formerly Minetest.",
+  "link": "https://www.luanti.org/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ },
+ {
+  "id": "0ad",
+  "name": "0 A.D.",
+  "type": "games",
+  "os": [
+   "Windows"
+  ],
+  "desc": "لعبة استراتيجية تاريخية في العالم القديم.",
+  "descEn": "A historical real-time strategy game.",
+  "link": "https://play0ad.com/download/",
+  "icon": "",
+  "version": "",
+  "size": "",
+  "shots": [],
+  "added": "2026-01-01"
+ }
+]

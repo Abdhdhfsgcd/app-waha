@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم · App Waha</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header><h1 class="grow">لوحة التحكم</h1><a class="btn" href="./">المتجر</a><button id="out" hidden>خروج</button></header>
+  <p id="msg" class="mute" role="status"></p>
+  <form id="login" hidden>
+    <input name="email" type="email" placeholder="البريد الإلكتروني" required autocomplete="username">
+    <input name="password" type="password" placeholder="كلمة المرور" required autocomplete="current-password">
+    <button class="primary">دخول</button>
+  </form>
+  <div id="panel" hidden>
+    <h3>إضافة أو تعديل تطبيق</h3>
+    <form id="app">
+      <input name="id" placeholder="المعرّف (إنجليزي صغير، 3 أحرف على الأقل)" pattern="[a-z0-9_\-]{3,64}" required>
+      <input name="name" placeholder="الاسم" required>
+      <select name="type"><option value="apps">تطبيقات</option><option value="games">ألعاب</option></select>
+      <input name="os" placeholder="الأنظمة مفصولة بفواصل: Android, Windows, iOS">
+      <textarea name="desc" placeholder="الوصف بالعربية" required></textarea>
+      <textarea name="descEn" placeholder="الوصف بالإنجليزية"></textarea>
+      <input name="link" type="url" placeholder="رابط التحميل (https://…)" required>
+      <input name="icon" placeholder="رابط الأيقونة">
+      <textarea name="shots" placeholder="روابط الصور، رابط في كل سطر"></textarea>
+      <input name="version" placeholder="رقم الإصدار">
+      <input name="size" placeholder="الحجم، مثل 40 MB">
+      <input name="sha256" placeholder="بصمة الملف SHA-256 (اختياري)">
+      <label>تاريخ الإضافة<input name="added" type="date" required></label>
+      <div class="row"><button class="primary">حفظ</button><button type="reset">جديد</button></div>
+    </form>
+    <h3>التطبيقات</h3>
+    <p><button id="import">استيراد من apps.json</button></p>
+    <div id="apps"></div>
+    <h3>تعليقات الموقع</h3>
+    <div id="comments"></div>
+    <h3>طلبات الزوار</h3>
+    <div id="requests"></div>
+  </div>
+</div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

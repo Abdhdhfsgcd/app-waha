@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة إدارة App Waha</title>
+<link rel="stylesheet" href="manager.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="grow">لوحة إدارة App Waha</h1>
+    <button id="theme">فاتح / داكن</button>
+  </header>
+
+  <section id="start" class="panel">
+    <h2>ابدأ</h2>
+    <p class="mute" style="margin-bottom:12px">اختر ملف <b>apps.json</b> الخاص بموقعك لتعديل تطبيقاته. تتم المعالجة كلها داخل متصفحك ولا يُرفع شيء إلى أي مكان.</p>
+    <div class="row">
+      <label class="btn primary">فتح apps.json<input id="openFile" type="file" accept=".json,.html,application/json,text/html" hidden></label>
+      <button id="fresh">قائمة فارغة</button>
+      <button id="resume" hidden>متابعة المسودة المحفوظة</button>
+    </div>
+  </section>
+
+  <div id="main" hidden>
+    <div class="stats" id="stats"></div>
+
+    <div class="panel">
+      <div class="bar">
+        <input id="q" type="search" placeholder="ابحث بالاسم أو الوصف…" style="flex:2;min-width:160px">
+        <select id="ftype" style="flex:1;min-width:110px"><option value="">كل الأنواع</option><option value="apps">تطبيقات</option><option value="games">ألعاب</option></select>
+        <select id="fos" style="flex:1;min-width:110px"><option value="">كل الأنظمة</option></select>
+        <button id="add" class="primary">+ تطبيق جديد</button>
+      </div>
+    </div>
+
+    <div class="panel list" id="list"></div>
+
+    <div class="panel">
+      <h2>حفظ التعديلات</h2>
+      <p class="mute" style="margin-bottom:12px">حمّل الملف المحدّث (apps.json) ثم ارفعه إلى GitHub مكان القديم. المسودة تُحفظ تلقائياً في هذا المتصفح.</p>
+      <div class="row">
+        <button id="download" class="primary">تحميل الملف المحدّث</button>
+        <button id="copyJson">نسخ JSON</button>
+        <button id="discard" class="danger">تجاهل المسودة</button>
+      </div>
+      <p id="dirty" class="mute" style="margin-top:10px"></p>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dtitle"></h2>
+    <div class="fields">
+      <label>الاسم<input name="name" required maxlength="60"></label>
+      <label>المعرّف (id)<input name="id" required pattern="[a-z0-9_\-]{3,64}" dir="ltr" placeholder="my-app"></label>
+      <label>النوع<select name="type"><option value="apps">تطبيقات</option><option value="games">ألعاب</option></select></label>
+      <label>تاريخ الإضافة<input name="added" type="date" required></label>
+      <div class="full"><span class="mute">الأنظمة</span><div class="checks" id="oschecks"></div></div>
+      <label class="full">الوصف بالعربية<textarea name="desc" required maxlength="300"></textarea></label>
+      <label class="full">الوصف بالإنجليزية<textarea name="descEn" maxlength="300" dir="ltr"></textarea></label>
+      <label class="full">رابط التحميل<input name="link" required dir="ltr" placeholder="https://… أو carfinder.apk"></label>
+      <div class="full row">
+        <label class="btn">اختيار ملف التطبيق لحساب البصمة والحجم<input id="pickApk" type="file" hidden></label>
+        <span class="mute" id="apkStatus"></span>
+      </div>
+      <label>الإصدار<input name="version" dir="ltr"></label>
+      <label>الحجم<input name="size" dir="ltr" placeholder="10 MB"></label>
+      <label class="full">بصمة SHA-256<input name="sha256" dir="ltr" pattern="[a-fA-F0-9]{64}|" placeholder="تُحسب تلقائياً من ملف التطبيق"></label>
+      <div class="full row">
+        <div class="icon" id="iconPrev"></div>
+        <label class="grow">الأيقونة (رابط أو ارفع صورة)<input name="icon" dir="ltr"></label>
+        <label class="btn">رفع صورة<input id="pickIcon" type="file" accept="image/*" hidden></label>
+      </div>
+      <label class="full">لقطات الشاشة (رابط أو اسم ملف في كل سطر)<textarea name="shots" dir="ltr"></textarea></label>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row">
+      <button class="primary" value="save">حفظ</button>
+      <button type="button" id="cancel">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" hidden></div>
+
+<script src="manager.js"></script>
+</body>
+</html>
